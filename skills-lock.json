@@ -1,0 +1,20 @@
+{
+  "skills": {
+    "find-skills": {
+      "commit": "248fea646fa7fdc2ebee05b7c083550047bc884b",
+      "computedHash": "049631f8f56e3cab50f24a50e0f05aaa2ba8f0181e68e15b4566dad0e5c03883",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "unslop": {
+      "commit": "559923e0c8236ab1ca43d0ccf56a634248053548",
+      "computedHash": "4bbcb6719a8f0f6f7fb46752e1c360791d7758a837708e300a06fc7d6907938c",
+      "ref": "main",
+      "skillPath": "pstack/skills/unslop/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

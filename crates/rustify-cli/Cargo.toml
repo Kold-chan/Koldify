@@ -1,0 +1,17 @@
+[package]
+name = "rustify-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rustify-cli"
+path = "src/main.rs"
+
+[dependencies]
+rustify-core = { path = "../rustify-core" }
+rustify-proto = { path = "../rustify-proto" }
+rustify-audio = { path = "../rustify-audio" }
+rustify-player = { path = "../rustify-player" }
+serde_json.workspace = true
+tokio.workspace = true

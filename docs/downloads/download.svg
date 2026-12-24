@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154" height="44" viewBox="0 0 154 44">
+  <title>Download</title>
+  <defs>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#2674e8"/>
+      <stop offset="1" stop-color="#134ac1"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="152" height="42" rx="21" fill="url(#glass)"/>
+  <rect x="2" y="2" width="150" height="40" rx="20" fill="none" stroke="#fff" stroke-opacity=".22"/>
+  <path d="M32 13v12m-5-5 5 5 5-5m-13 6v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="49" y="27.5" font-family="-apple-system, Segoe UI, sans-serif" font-size="16" font-weight="600" fill="white">Download</text>
+</svg>

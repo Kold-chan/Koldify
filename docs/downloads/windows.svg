@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <!-- Symbol: Simple Icons 11.15.0, windows11 (CC0). -->
+  <defs>
+    <linearGradient id="tint" x2=".28" y2="1">
+      <stop stop-color="#36b9ff"/><stop offset="1" stop-color="#0755da"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="70" height="70" rx="19" fill="url(#tint)" stroke="#0c1830" stroke-opacity=".14"/>
+  <rect x="2" y="2" width="68" height="68" rx="18" fill="none" stroke="url(#edge)"/>
+  <path fill="#ffffff" transform="translate(18 18) scale(1.50000)" d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/>
+</svg>

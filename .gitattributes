@@ -1,0 +1,8 @@
+*.sh text eol=lf
+*.py text eol=lf
+packaging/aur/PKGBUILD text eol=lf
+packaging/aur/.SRCINFO text eol=lf
+packaging/**/*.desktop text eol=lf
+packaging/**/*.xml text eol=lf
+packaging/**/*.yml text eol=lf
+snap/snapcraft.yaml text eol=lf

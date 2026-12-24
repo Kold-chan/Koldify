@@ -1,0 +1,23 @@
+[package]
+name = "rustify-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+# Dev only: keeps time without a sound server while the lab runs on made-up data.
+lab = []
+
+[dependencies]
+lewton = "0.10"
+cpal = "0.18"
+claxon = "0.4"
+serde.workspace = true
+symphonia = { version = "0.5.4", default-features = false, features = ["aac", "flac", "isomp4", "mp3", "ogg", "pcm", "vorbis", "wav"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+futures = "0.3"
+pulseaudio = "0.3"

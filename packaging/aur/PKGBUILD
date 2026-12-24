@@ -1,0 +1,41 @@
+# Maintainer: Davidonchik <davidonchik@users.noreply.github.com>
+pkgname=rustify
+pkgver=0.1.8
+pkgrel=1
+pkgdesc="Independent Spotify client with Liquid Glass UI"
+arch=('x86_64')
+url="https://github.com/Davidonchik/rustify"
+license=('MIT' 'CC-BY-NC-SA-4.0')
+depends=('alsa-lib' 'gcc-libs' 'glibc' 'libx11' 'libxkbcommon' 'openssl' 'vulkan-icd-loader' 'wayland' 'zlib' 'zstd')
+makedepends=('cargo' 'pkgconf' 'vulkan-headers')
+optdepends=('xdg-utils: open links in browser' 'zenity: folder picker' 'kdialog: folder picker' 'mesa: software Vulkan fallback')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+        'io.github.davidonchik.Rustify.desktop'
+        'io.github.davidonchik.Rustify.metainfo.xml')
+sha256sums=('be8eadb2cf87aecf7c590eeabde5114e77e932bef3607e8d340ec4b405572501'
+            '123fbd3242d1f1f2962da90a5d649b754a04ae1f5bc36d94493d784870ec8a5a'
+            'b9ad206afa818aefdef6d1ed25c762e9b66a14ecb116296e96817ac3bfabfd76')
+
+build() {
+  cd "$srcdir/$pkgname-$pkgver"
+  cargo build --locked --release --workspace
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  install -Dm755 target/release/Rustify "$pkgdir/usr/bin/Rustify"
+  install -Dm755 target/release/rustify-cli "$pkgdir/usr/bin/rustify-cli"
+  install -Dm644 "$srcdir/io.github.davidonchik.Rustify.desktop" \
+    "$pkgdir/usr/share/applications/io.github.davidonchik.Rustify.desktop"
+  install -Dm644 "$srcdir/io.github.davidonchik.Rustify.metainfo.xml" \
+    "$pkgdir/usr/share/metainfo/io.github.davidonchik.Rustify.metainfo.xml"
+  install -Dm644 assets/rustify_logo.png \
+    "$pkgdir/usr/share/icons/hicolor/512x512/apps/io.github.davidonchik.Rustify.png"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  if [ -f crates/rustify-core/src/playplay/data/NOTICE.md ]; then
+    install -Dm644 crates/rustify-core/src/playplay/data/NOTICE.md \
+      "$pkgdir/usr/share/licenses/$pkgname/PLAYPLAY_NOTICE.md"
+  fi
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 LINUX.md "$pkgdir/usr/share/doc/$pkgname/LINUX.md"
+}

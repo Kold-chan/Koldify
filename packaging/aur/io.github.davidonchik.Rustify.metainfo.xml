@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.davidonchik.Rustify</id>
+  <name>Rustify</name>
+  <summary>Independent native Spotify client</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT AND CC-BY-NC-SA-4.0</project_license>
+  <description>
+    <p>
+      Rustify is an independent native Spotify client written in Rust with its own
+      playback engine, catalog, and Liquid Glass interface. It does not require the
+      official Spotify client to be installed.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Home, search, library, playlists, albums, artists, podcasts, and lyrics</li>
+      <li>Queue, shuffle, repeat, autoplay, and smooth track transitions</li>
+      <li>Ogg Vorbis, FLAC, and local file playback with a 12-band equalizer and effects</li>
+      <li>Media keys, MPRIS2 integration, system tray, and Discord Rich Presence</li>
+      <li>Optional Spotify Connect control (beta) for eligible accounts</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.davidonchik.Rustify.desktop</launchable>
+  <provides>
+    <binary>Rustify</binary>
+    <binary>rustify-cli</binary>
+  </provides>
+  <url type="homepage">https://github.com/Davidonchik/rustify</url>
+  <url type="bugtracker">https://github.com/Davidonchik/rustify/issues</url>
+  <url type="vcs-browser">https://github.com/Davidonchik/rustify</url>
+  <developer id="io.github.davidonchik">
+    <name>Davidonchik</name>
+  </developer>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Player</category>
+  </categories>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Home</caption>
+      <image type="source">https://raw.githubusercontent.com/Davidonchik/rustify/main/docs/screenshots/home.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Equalizer and effects</caption>
+      <image type="source">https://raw.githubusercontent.com/Davidonchik/rustify/main/docs/screenshots/equalizer.png</image>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.1.8" date="2026-12-23"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>
