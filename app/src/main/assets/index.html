@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0a0a0f">
+<title>Koldify</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0a0f;--panel:#15151e;--muted:#9292a4;--purple:#a78bfa;--line:#292936}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#35245c 0,transparent 48%),var(--bg);color:#f7f5ff;font:15px Inter,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 20px 12px}.brand{font-weight:850;letter-spacing:-1px;font-size:25px}.brand span{color:var(--purple)}.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#493276);display:grid;place-items:center;font-weight:700}
+main{padding:8px 18px 180px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.7px;text-transform:uppercase;margin:15px 2px 10px}.hero{border:1px solid #ffffff18;border-radius:24px;padding:18px;background:linear-gradient(135deg,#28203b,#17151f 65%);box-shadow:0 18px 50px #0008}.hero small{color:#c9b8ff}.hero h1{font-size:27px;line-height:1.05;letter-spacing:-1px;margin:8px 0}.hero p{color:#c0bdcc;margin:0 0 16px;font-size:13px}.pill{border:1px solid #ffffff25;border-radius:30px;padding:8px 12px;color:#e9e1ff;font-size:12px;display:inline-block}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-head h2{font-size:18px;margin:0}.section-head a{font-size:12px;color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-width:0;background:var(--panel);border:1px solid #ffffff0d;border-radius:17px;padding:10px}.art{aspect-ratio:1;border-radius:12px;background:linear-gradient(145deg,#4c3477,#191923 70%);display:grid;place-items:center;font-size:38px;box-shadow:inset 0 0 35px #ffffff0c}.art.a2{background:linear-gradient(145deg,#244d56,#171923 75%)}.art.a3{background:linear-gradient(145deg,#683c4d,#171923 75%)}.art.a4{background:linear-gradient(145deg,#6a592e,#171923 75%)}.tile strong{display:block;margin:9px 2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.tile span{display:block;color:var(--muted);font-size:11px;margin:0 2px 3px}
+.search{display:flex;gap:9px;background:#171720;border:1px solid var(--line);padding:13px 15px;border-radius:14px;color:var(--muted);margin:12px 0}
+.player{position:fixed;left:12px;right:12px;bottom:78px;background:#211d2d;border:1px solid #ffffff20;border-radius:18px;padding:10px 12px;box-shadow:0 12px 40px #000b;backdrop-filter:blur(24px)}.track{display:flex;align-items:center;gap:10px}.cover{width:43px;height:43px;border-radius:10px;background:linear-gradient(135deg,#a78bfa,#382655);display:grid;place-items:center}.meta{flex:1;min-width:0}.meta b{display:block;font-size:12px}.meta small{color:var(--muted);font-size:11px}.controls{display:flex;align-items:center;gap:15px;font-size:19px}.play{width:36px;height:36px;border-radius:50%;border:0;background:#f6f1ff;color:#17121f;font-size:16px}
+nav{position:fixed;bottom:0;left:0;right:0;padding:12px 15px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:#0e0e15ed;border-top:1px solid #ffffff12;backdrop-filter:blur(20px)}nav button{border:0;background:none;color:#8e8b9c;font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center}nav button b{font-size:19px;font-weight:500}nav button.active{color:#c9b6ff}
+.note{margin-top:22px;padding:12px;border:1px solid #8e70d455;background:#7c5bb51a;border-radius:13px;color:#c9c0dc;font-size:11px;line-height:1.45}
+</style></head>
+<body>
+<header><div class="brand">kold<span>ify</span></div><div class="avatar">K</div></header>
+<main>
+<div class="eyebrow">Tu espacio musical</div>
+<section class="hero"><small>LIQUID GLASS · MOBILE PREVIEW</small><h1>Tu música.<br>Tu universo.</h1><p>Una nueva forma de escuchar, descubrir y organizar.</p><span class="pill">Koldify Android · 0.1.8</span></section>
+<div class="search">⌕ <span>Buscar canciones, artistas o álbumes</span></div>
+<div class="section-head"><h2>Escuchado recientemente</h2><a>Ver todo</a></div>
+<div class="grid">
+<div class="tile"><div class="art">♫</div><strong>Tu biblioteca</strong><span>Colección personal</span></div>
+<div class="tile"><div class="art a2">◈</div><strong>Descubrir</strong><span>Nuevos sonidos</span></div>
+<div class="tile"><div class="art a3">✦</div><strong>Favoritos</strong><span>Tus temas guardados</span></div>
+<div class="tile"><div class="art a4">◉</div><strong>Playlists</strong><span>Listas y mezclas</span></div>
+</div>
+<div class="section-head"><h2>Hecho para ti</h2><a>Explorar</a></div>
+<div class="grid">
+<div class="tile"><div class="art a3">♫</div><strong>Mix diario</strong><span>Tu selección</span></div>
+<div class="tile"><div class="art">✧</div><strong>Liquid sessions</strong><span>Una mezcla para hoy</span></div>
+</div>
+<div class="note"><b>Vista previa Android</b><br>Esta compilación es una maqueta visual para comprobar la presentación móvil. Todavía no incluye la autenticación ni el motor de reproducción Spotify del proyecto Rust original.</div>
+</main>
+<div class="player"><div class="track"><div class="cover">♫</div><div class="meta"><b>Koldify Android Preview</b><small>Interfaz de demostración</small></div><div class="controls"><span>♡</span><button class="play" id="play" onclick="toggle()">▶</button><span>⋯</span></div></div></div>
+<nav><button class="active"><b>⌂</b>Inicio</button><button><b>⌕</b>Buscar</button><button><b>▤</b>Biblioteca</button><button><b>⚙</b>Ajustes</button></nav>
+<script>let playing=false;function toggle(){playing=!playing;document.getElementById('play').textContent=playing?'Ⅱ':'▶'}</script>
+</body></html>
