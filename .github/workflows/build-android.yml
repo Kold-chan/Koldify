@@ -53,31 +53,54 @@ jobs:
           "$SDKMANAGER" "platforms;android-35"
           "$SDKMANAGER" "build-tools;35.0.0"
 
-      - name: Find Android project
+      - name: Detect Android application module
         shell: bash
         run: |
-          FILE=$(find . -type f \( -name settings.gradle.kts -o -name settings.gradle \) | head -n 1)
+          echo "Buscando módulos Android..."
 
-          if [ -z "$FILE" ]; then
-            echo "ERROR: No se encontró settings.gradle.kts ni settings.gradle"
-            echo "Contenido del repositorio:"
-            ls -la
+          APP_FILE=$(grep -rlE 'com\.android\.application' \
+            --include='build.gradle' \
+            --include='build.gradle.kts' . | head -n 1)
+
+          if [ -z "$APP_FILE" ]; then
+            echo "ERROR: No se encontró el plugin com.android.application"
+            find . -type f \( -name "build.gradle" -o -name "build.gradle.kts" -o -name "settings.gradle" -o -name "settings.gradle.kts" \)
             exit 1
           fi
 
-          PROJECT_DIR=$(dirname "$FILE")
-          echo "ANDROID_PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-          echo "Proyecto encontrado: $PROJECT_DIR"
+          MODULE_DIR=$(dirname "$APP_FILE")
+          SETTINGS_FILE=$(find . -type f \( -name settings.gradle.kts -o -name settings.gradle \) | head -n 1)
+
+          if [ -z "$SETTINGS_FILE" ]; then
+            echo "ERROR: No se encontró settings.gradle"
+            exit 1
+          fi
+
+          ROOT_DIR=$(dirname "$SETTINGS_FILE")
+          RELATIVE_MODULE=$(realpath --relative-to="$ROOT_DIR" "$MODULE_DIR")
+
+          echo "ROOT_DIR=$ROOT_DIR" >> "$GITHUB_ENV"
+
+          if [ "$RELATIVE_MODULE" = "." ]; then
+            echo "GRADLE_TASK=assembleDebug" >> "$GITHUB_ENV"
+          else
+            MODULE_PATH=$(echo "$RELATIVE_MODULE" | tr '/' ':')
+            echo "GRADLE_TASK=:$MODULE_PATH:assembleDebug" >> "$GITHUB_ENV"
+          fi
+
+          echo "Proyecto: $ROOT_DIR"
+          echo "Módulo: $RELATIVE_MODULE"
 
       - name: Build APK
         shell: bash
         run: |
-          cd "$ANDROID_PROJECT_DIR"
-          gradle --no-daemon assembleDebug
+          cd "$ROOT_DIR"
+          echo "Ejecutando tarea: $GRADLE_TASK"
+          gradle --no-daemon "$GRADLE_TASK"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Koldify-Android-preview
-          path: "**/app/build/outputs/apk/debug/app-debug.apk"
+          path: "**/build/outputs/apk/debug/*.apk"
           if-no-files-found: error
